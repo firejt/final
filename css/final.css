@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+}
+
+body{
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    color:rgb(255, 255, 255);
+    background-color: black;
+
+    font-family: "Redaction 50", serif;
+}
+
+.burger {
+    display: none;
+}
+
+::selection{
+    background: rgba(255, 99, 143);
+    color: rgba(255, 255, 255, 1);
+}
+
+a{
+    text-decoration: none;
+    color: rgba(255, 99, 143);
+    display: inline-block;
+}
+
+a:hover{
+    color: rgb(167, 16, 21);
+}
+
+/*header*/
+header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: auto;
+    z-index: 200000;
+
+    background-color: rgb(255, 255, 255);
+}
+
+/*menu*/
+.menu{
+    width: 80%;
+    margin: 10px auto;
+    display:flex;
+}
+
+/*logo*/
+.logo{
+    flex:0 0 120px;
+}
+
+.logo img{
+    width: 100%;
+    margin: auto;
+    background: rgba(255, 99, 143, 0);
+	border-radius: 30%;
+}
+
+/*nav*/
+nav{
+    flex:1;
+    text-align: right;
+}
+
+nav a{
+    padding: 50px;
+    font-weight: bold;
+}
+
+nav a:hover{
+    text-decoration: underline;
+}
+
+/*space*/
+.space {
+    padding: 44px;
+}
+
+/*hero*/
+.hero{
+    position: relative;   
+    width: 100%;
+    height: 90vh;
+    background: linear-gradient(to bottom, #000000, #fe4db4);
+}
+
+.hero img{
+    width: 100%;
+    height: 100%;
+    opacity: 50%;
+    object-fit:cover;
+    object-position:bottom;
+}
+
+.hero h1{
+    position: absolute;
+    top:10%;
+    left:10%;
+
+    font-size: 120px;
+    color: rgb(255, 185, 205);
+}
+
+.hero h2{
+    position: absolute;
+    top:65%;
+    left:10%;
+
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+}
+
+/*section*/
+section{
+   
+    display:flex;
+    flex-wrap: wrap;
+    gap:40px;
+
+    width: 80%;
+    margin: auto;
+    margin-top: 50px;
+}
+
+section h1{
+    font-size: 3rem;
+    color:rgba(255, 99, 143);
+    text-align: center;
+    
+    flex:0 0 100%;
+}
+
+section > p{
+    color:white;
+    text-align:center;
+    flex:0 0 100%;
+}
+
+.details{
+    display:grid;
+    grid-template-rows:auto;
+    grid-auto-rows:1fr;
+    gap:40px;
+}
+
+.details > a{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+}
+
+.details article{
+    height:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:1px solid rgba(255, 99, 143);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.a_left{
+    position:relative;
+    min-height:240px;
+}
+.a_left img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.a_right{
+    padding:30px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.a_right p{
+    text-align:center;
+}
+
+.details > a:nth-of-type(even) .a_left{
+    order:2;
+}
+
+/*model*/
+.product-section {
+    display: flex;
+    width: 100%;
+    min-height: 600px;
+    background: transparent;
+}
+
+
+/* 左側文字區域 */
+.product-info {
+    flex: 1;
+    width: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px;
+}
+
+
+/* 文字內容 */
+.info-content {
+    width: 100%;
+    max-width: 500px;
+}
+
+.category {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.product-info h1 {
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.product-info h2 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+
+/* 右側 3D 展示區 */
+.product-viewer {
+    flex: 1;
+    width: 50%;
+    height: 600px;
+
+    position: relative;
+    overflow: hidden;
+
+    
+}
+
+
+/* Three.js Canvas */
+#viewer {
+    width: 100%;
+    height: 100%;
+}
+
+#viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#viewer canvas:active {
+    cursor: grabbing;
+}
+
+
+/* 操作提示 */
+.hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #888888;
+
+    pointer-events: none;
+}
+
+
+
+/*card*/
+.card{
+    flex: 0 0 calc((100% - 40px *3)/4);
+    position: relative; 
+
+	text-align:center;
+	cursor:pointer;
+}
+
+.card img{
+
+	width:80%;
+	border-radius:50%;
+	border:solid 1px rgba(255, 99, 143);
+    
+}
+
+.card h2{
+    font-size: 40px;
+    color: rgba(255, 99, 143);
+}
+
+.ka1{
+    position: absolute;
+    top: 0;
+    left: 10%;
+    opacity: 0;
+    animation: flash6 6s infinite; 
+}
+.ka2{
+    position: absolute;
+    top: 0;
+    left: 10%;
+    opacity: 0;
+    animation: flash6 6s infinite;
+}
+.ka3{
+    position: absolute;
+    top: 0;
+    left: 10%;
+    opacity: 0;
+    animation: flash6 8s infinite; 
+}
+.ka4{
+    position: absolute;
+    top: 0;
+    left: 10%;
+    opacity: 0;
+    animation: flash6 3s infinite; 
+}
+
+.card:nth-of-type(1) .ka2{ animation: flash6   6s   infinite; }
+.card:nth-of-type(2) .ka2{ animation: flash7_5 7.5s infinite; }
+.card:nth-of-type(3) .ka2{ animation: flash9   9s   infinite; }
+.card:nth-of-type(4) .ka2{ animation: flash11  11s  infinite; }
+
+@keyframes flash6   { 0%,83.3%{opacity:0} 83.4%,100%{opacity:1} }
+@keyframes flash7_5 { 0%,86.6%{opacity:0} 86.7%,100%{opacity:1} } 
+@keyframes flash9   { 0%,88.8%{opacity:0} 88.9%,100%{opacity:1} } 
+@keyframes flash11  { 0%,90.8%{opacity:0} 90.9%,100%{opacity:1} }
+
+.card:hover .ka2{
+    animation-play-state: paused;
+    opacity: 0 !important;
+}
+
+
+/*article*/
+article{
+    flex:0 0 100%;
+	margin:auto;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border:solid 4px rgba(255, 99, 143);
+    border-radius: 50px;
+    box-sizing: border-box;
+
+    display: flex;
+}
+
+section > a:nth-of-type(2n) article{
+    flex-direction: row-reverse;
+}
+
+article:hover{
+    border:solid 3px rgba(255, 99, 143);
+    background:rgba(87, 117, 144, .2);
+}
+
+.a_left{
+    flex:1;
+}
+
+.a_left img{
+	float:left;
+    width: 100%;
+    height:100%;
+	object-fit: cover;
+    object-position: bottom;
+}
+
+.a_right{
+    flex:1;
+	padding: 4%;
+	box-sizing:border-box;
+	color:rgba(255, 99, 143);
+	text-align:left;
+    line-height: 2rem;
+}
+
+.a_right h2{
+    font-size: 2.5rem;
+}
+
+/*newsletter*/
+
+.newsletter{
+    clear: both;
+    width: 100%;
+    background-color: white;
+    color:black;
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.newsletter p{
+    margin-botttom: 10x;
+    color: rgba(255, 99, 143);
+    font-size: 2em;
+}
+
+.newsletter input, .newsletter button{
+    background-color: transparent;
+    color: rgba(255, 99, 143);
+    border: 1px solidr rgb(255, 99, 143);
+    padding: 10px;
+}
+
+.newsletter input{
+    width:20vw;
+    hight:30vh;
+    margin-right: 15px;
+}
+
+.newsletter button{
+    width:120px;
+    cursor: pointer;
+}
+
+input::placeholder{
+    color:rgba(255, 99, 143);
+}
+
+input:focus {
+    outline: none;
+    border-color:rgb(255, 99, 143);
+}
+
+/*marquee*/
+.marquee{
+    width: 100%;
+    overflow: hidden;
+    background: rgb(255, 99, 143);
+    color: rgba(255, 255, 255, 1);
+    padding: 20px 0;
+}
+
+.marquee-content{
+
+    flex-shrink: 0;
+    padding-right:0px;
+    white-space: nowrap;
+    font-size: max(1.5rem, 2vw);
+}
+
+.marquee-track{
+    display:flex;
+    width: max-content;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee{
+
+    from{
+        transform: translateX(-50%);
+    }
+    to{
+        transform: translateX(0%);
+    }
+}
+
+/*totop*/
+.totopbt{
+    position:fixed;
+    right:20px;
+    bottom: 20px;
+    z-index: 1000000;
+}
+
+.totopbt a{
+    display:block;
+	width:50px;
+	height:50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height:50px;
+    background:rgba(87, 117, 144, 1);
+    color:rgba(255, 255, 255, 1);
+}
+
+.totopbt a:hover{
+    background:rgba(252, 243, 0, 1);
+    color:rgba(87, 117, 144, 1);
+}
+
+
+/*footer*/
+footer{
+    clear: both;
+    width: 100%;
+    padding: 60px 0px;
+    text-align: center;
+    background-color: rgb(239, 62, 106);
+    font-size: 1.2rem;
+    color:rgb(255, 255, 255);
+}
+
+
+/*RWD*/
+@media screen and (max-width: 768px) {
+    .details{ grid-auto-rows:auto; }
+    .details article{ grid-template-columns:1fr; }
+    .details > a:nth-of-type(even) .a_left{ order:0; }
+
+
+    .burger {
+        display: block;
+        background-color: transparent;
+        color: rgba(255, 99, 143);
+        font-size: 35px;
+        position: absolute;
+        top: 15px;
+        left:20px;
+        border: none;
+        cursor: pointer;
+    }
+    
+    nav {
+        display: none;
+    }
+
+    
+    .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+    }
+
+
+    .logo img {
+        transform-origin: center center; /* 以圖片中心點縮放 */
+    }
+
+    .hero{
+    position: relative;   
+    width: 100%;
+    height: 40vh;
+    background: linear-gradient(to bottom, #000000, #fe4db4);
+    }
+
+    .hero h1{
+        font-size:2.5rem; color:rgba(255, 185, 205);
+    }
+    .hero h2{
+        font-size: 1em; color:rgb(253, 253, 253);
+        top:45%;
+    }
+
+    /*section*/
+section{
+   
+    display:flex;
+    flex-wrap: wrap;
+    gap:40px;
+
+    width: 80%;
+    margin: auto;
+    margin-top: 50px;
+}
+
+section h1{
+    font-size: 2rem;
+    color:rgba(255, 99, 143);
+    text-align: center;
+    
+    flex:0 0 100%;
+}
+
+section > p{
+    color:white;
+    text-align:center;
+    flex:0 0 100%;
+    font-size: 0.8rem;
+}
+
+.card{
+    flex: 0 0 100%;
+    flex-direction: column;
+    position: relative; 
+
+	text-align:center;
+	cursor:pointer;
+}
+
+.card h2{
+    font-size: 2rem;
+}
+
+.card p{
+    font-size: 0.8rem;
+}
+
+.a_right p{
+    text-align:left;
+    font-size: 0.8rem;
+}
+
+.newsletter{
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.newsletter p{
+    margin-botttom: 0px;
+    font-size: 0.8em;
+}
+
+.newsletter input, .newsletter button{
+    padding: 10px;
+}
+
+.newsletter input{
+    width:20vw;
+    hight:30vh;
+    margin-right: 10px;
+}
+
+.newsletter button{
+    width:60px;
+}
+
+/*model*/
+ .product-section {
+        flex-direction: column;
+    }
+
+    .product-info {
+        width: 100%;
+        padding: 50px 25px;
+    }
+
+    .product-info h1 {
+        font-size: 32px;
+    }
+
+    .product-viewer {
+        width: 100%;
+        height: 450px;
+    }
+
+}
